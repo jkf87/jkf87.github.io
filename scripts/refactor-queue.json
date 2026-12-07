@@ -3153,7 +3153,7 @@
   "hub_id": "eval-benchmarks-02",
   "topic": "eval-benchmarks",
   "treatment": "merge-synthesis",
-  "size": 14,
+  "size": 15,
   "keywords": [
    "평가",
    "검증",
@@ -3246,6 +3246,12 @@
     "title": "모르는 질문엔 답하지 않게 만들기 — 기권을 설계하는 CoSQ 정리",
     "date": "2026-09-17",
     "reason": "논문 단일 요약(복제 판정 대상)"
+   },
+   {
+    "path": "posts/2026-12-04-huggingface-top5-agent-shift.md",
+    "title": "AI 에이전트 평가축이 바뀌었다 — Hugging Face 12월 4일 상위 5편",
+    "date": "2026-12-07",
+    "reason": "리팩터 워크플로 밖에서 공개된 다중 논문 라운드업(0b 지각 도착)"
    }
   ],
   "status": "published",
