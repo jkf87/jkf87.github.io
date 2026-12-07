@@ -16,9 +16,11 @@ categories:
   - LLM Research
 source: Hugging Face Daily Papers
 source_url: https://huggingface.co/papers/date/2026-12-04
-draft: false
+draft: true
 sources_read: "Hugging Face Daily Papers 목록, 상위 5편의 arXiv PDF 본문, Recurloop 코드 저장소, Seoul World Model 2 프로젝트 페이지"
 novelty_vs_paper: "개별 수치와 주장은 각 논문 보고값이며, 다섯 편을 실행 루프라는 공통 축으로 묶은 해석만 이 글의 편집적 판단입니다."
+refactor_hub: eval-benchmarks-02
+refactor_status: queued
 ---
 
 12월 4일 Hugging Face Daily Papers 상위 5편을 쭉 읽었는데, 다섯 팀이 묻는 게 묘하게 겹칩니다. 모델이 답을 아는 건 알겠고, 그래서 실제 화면과 공간에서도 제때 보고 기억하고 계획을 고쳐서 움직일 수 있느냐는 겁니다.
