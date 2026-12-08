@@ -5211,7 +5211,7 @@
   "hub_id": "model-releases-03",
   "topic": "model-releases",
   "treatment": "merge-synthesis",
-  "size": 11,
+  "size": 12,
   "keywords": [
    "추론",
    "로컬",
@@ -5286,6 +5286,12 @@
     "title": "Gemma 4 — 온디바이스 2.3B부터 31B까지, 로컬 에이전트 파이프라인에 실제로 쓸 만한 숫자들",
     "date": "2026-07-11",
     "reason": "논문 단일 요약(복제 판정 대상)"
+   },
+   {
+    "path": "posts/2026-12-07-strata-qwen4-m5-vs-a4000.md",
+    "title": "한국어로 고친 Qwen4를 맥에 올렸습니다 — Edge0는 안 됐고, 새 Strata 맥 엔진으로 됐습니다",
+    "date": "2026-12-07",
+    "reason": "리팩터 워크플로 밖에서 공개된 로컬 LLM 실행·비교 글(0b 지각 도착)"
    }
   ],
   "status": "published",
