@@ -20,6 +20,7 @@ tags:
 - [[posts/openclaw-2026-mid-spring-updates-guide|오픈클로 음성·Steer 업데이트 통합 (4.15~5.28, 로컬 TTS·외부화 실측)]]
 - [[autoresearchclaw-korean-asr-ai-paper-pipeline|AutoResearchClaw 실전 사용기]]
 - [[posts/repomix-ai-coding-agent-context-guide-2026|AI 코딩 에이전트에 저장소를 넣기 전: Repomix 1.19 실측 가이드]]
+- [[posts/mcp-inspector-cli-practical-2026|MCP 서버 디버깅 실전: MCP Inspector CLI로 목록·호출·오류 코드 검증]]
 
 ## 오픈클로(OpenClaw) 설치·설정
 
