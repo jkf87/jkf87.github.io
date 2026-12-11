@@ -4,7 +4,9 @@ date: 2026-12-10
 author: 한준구(코난쌤)
 description: "Repomix 1.19.0으로 작은 저장소를 직접 묶어 토큰 수, 압축, 파일 선택, 비밀값 검사, 토큰 예산 차단을 확인했습니다."
 tags: [AI 코딩 에이전트, Repomix, 컨텍스트 관리, 개발 도구]
-draft: false
+draft: true
+refactor_hub: coding-agents-05
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론

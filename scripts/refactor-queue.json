@@ -2697,7 +2697,7 @@
   "hub_id": "coding-agents-05",
   "topic": "coding-agents",
   "treatment": "merge-synthesis",
-  "size": 8,
+  "size": 9,
   "keywords": [
    "claude",
    "code",
@@ -2754,6 +2754,12 @@
     "title": "Understand Anything: 코드베이스를 지식그래프로 변환하는 멀티에이전트 파이프라인",
     "date": "2026-05-26",
     "reason": "외부 원문 요약·소개(뉴스·키노트·인터뷰·저장소·릴리즈)"
+   },
+   {
+    "path": "posts/repomix-ai-coding-agent-context-guide-2026.md",
+    "title": "AI 코딩 에이전트에 저장소를 넣기 전: Repomix 1.19 실측 가이드",
+    "date": "2026-12-10",
+    "reason": "리팩터 워크플로에서 공개된 저장소 컨텍스트 도구 실측 글(0b 지각 도착)"
    }
   ],
   "status": "published",
