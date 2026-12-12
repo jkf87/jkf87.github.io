@@ -2889,7 +2889,7 @@
   "hub_id": "dev-tools-01",
   "topic": "dev-tools",
   "treatment": "merge-handson",
-  "size": 16,
+  "size": 17,
   "keywords": [
    "오픈소스",
    "api",
@@ -2994,6 +2994,12 @@
     "title": "오픈소스 LLM·모델 업데이트 모음 18선",
     "date": "2026-09-13",
     "reason": "외부 원문 요약·소개(뉴스·키노트·인터뷰·저장소·릴리즈)"
+   },
+   {
+    "path": "posts/mcp-inspector-cli-practical-2026.md",
+    "title": "MCP 서버 디버깅 실전: MCP Inspector CLI로 목록·호출·오류 코드 검증",
+    "date": "2026-12-12",
+    "reason": "늦은 도착(late arrival) — MCP Inspector CLI 실사용 검증을 개발 도구 허브에 편입"
    }
   ],
   "status": "published",

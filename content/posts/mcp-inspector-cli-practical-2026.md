@@ -4,7 +4,9 @@ date: 2026-12-12
 author: 한준구(코난쌤)
 description: "MCP Inspector 2.19.0 CLI를 로컬 테스트 서버에 연결해 도구 목록, 정상 호출, 입력 오류, isError, App 메타데이터와 종료 코드를 직접 확인했습니다."
 tags: [MCP, MCP Inspector, AI 에이전트, 개발 도구, 디버깅]
-draft: false
+draft: true
+refactor_hub: dev-tools-01
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론
