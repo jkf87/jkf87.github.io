@@ -4,7 +4,9 @@ date: 2026-12-14
 author: 한준구(코난쌤)
 description: "RTK 1.3.0으로 git, JSON, 검색, 실패 테스트 출력을 직접 비교해 어디서 줄고 어디서 그대로인지, 종료 코드와 원문 복구까지 확인했습니다."
 tags: [AI 코딩 에이전트, RTK, CLI, 컨텍스트 관리, 개발 도구]
-draft: false
+draft: true
+refactor_hub: dev-tools-01
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론
