@@ -4,7 +4,9 @@ date: 2026-12-16
 author: 한준구(코난쌤)
 description: "Codex CLI 0.177.4의 관리형 Git worktree, JSONL 이벤트, JSON Schema 출력을 한 번의 코드 수정 과제로 실행해 격리 범위와 자동화 비용을 확인했습니다."
 tags: [AI 코딩 에이전트, Codex CLI, Git worktree, 자동화, 개발 도구]
-draft: false
+draft: true
+refactor_hub: coding-agents-06
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론

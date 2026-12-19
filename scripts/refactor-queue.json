@@ -2769,7 +2769,7 @@
   "hub_id": "coding-agents-06",
   "topic": "coding-agents",
   "treatment": "merge-synthesis",
-  "size": 7,
+  "size": 8,
   "keywords": [
    "codex",
    "openai",
@@ -2820,6 +2820,12 @@
     "title": "AI 코딩 에이전트 논문·도구 모음 18선",
     "date": "2026-09-13",
     "reason": "논문 단일 요약(복제 판정 대상)"
+   },
+   {
+    "path": "posts/codex-cli-worktree-automation-2026.md",
+    "title": "AI 코딩 에이전트 변경 격리하기: Codex CLI --worktree 자동화 실측",
+    "date": "2026-12-16",
+    "reason": "늦은 도착(late arrival) — Codex CLI worktree 격리·JSONL 자동화 실측을 Codex 생태계 허브에 편입"
    }
   ],
   "status": "published",
