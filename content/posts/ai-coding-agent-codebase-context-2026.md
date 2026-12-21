@@ -14,18 +14,17 @@ aliases:
   - chrome-devtools-mcp-coding-agents-2026-05-24
   - codegraph-pre-indexed-code-knowledge-graph-2026-05-24
   - understand-anything-codebase-knowledge-graph-2026-05-26
+  - posts/gitnexus-cli-change-impact-2026
+  - posts/repomix-ai-coding-agent-context-guide-2026
 draft: false
 ---
 
 ## 한눈에 보는 결론
 
-큰 레포에서 AI 코딩 에이전트를 돌리면 비슷한 장면이 반복됩니다. 에이전트가 find → grep → Read를 몇십 번 돌리고, 토큰과 시간을 태우다가 엉뚱한 파일을 손댑니다. 콜체인이나 의존성 같은 <span style="background-color: #fff59d"><strong>관계 정보는 텍스트 유사도 검색으로 안 보이기</strong></span> 때문입니다.
-
-이 글은 그 문제를 다룬 이전 글 8편을 하나로 합친 통합 가이드입니다. 핵심은 이겁니다. 컨텍스트 문제를 모델 업그레이드로 풀기 전에, 파이프라인으로 미리 싸게 풀 수 있는 단계가 있습니다.
-
-검증된 수치부터 보시면 됩니다. 사전 색인 그래프인 CodeGraph를 붙였을 때 같은 질문의 <span style="background-color: #fff59d"><strong>툴 콜이 14~43회에서 1~4회로</strong></span> 줄었습니다(2026-08-05 재측정, Claude Opus 4.8 headless, 4회 실행 중앙값).
-
-<span style="background-color: #fff59d"><strong>처리 토큰은 7개 레포 평균 62% 내려갔습니다</strong></span>. 대신 세션이 끝난 뒤 컨텍스트 창에 남는 검색 컨텍스트는 <span style="background-color: #fff59d"><strong>약 80% 더 큽니다</strong></span>. 공짜가 아닙니다.
+- 큰 레포에서는 콜체인이나 의존성 같은 <span style="background-color: #fff59d"><strong>관계 정보가 텍스트 유사도 검색으로 잘 보이지 않습니다.</strong></span>
+- 사전 색인 그래프인 CodeGraph를 붙이자 같은 질문의 <span style="background-color: #fff59d"><strong>툴 콜이 14~43회에서 1~4회로</strong></span> 줄었습니다(2026-08-05 재측정, Claude Opus 4.8 headless, 4회 실행 중앙값).
+- <span style="background-color: #fff59d"><strong>처리 토큰은 7개 레포 평균 62% 내려갔습니다.</strong></span> 모델을 바꾸기 전에 검색 파이프라인부터 손볼 근거입니다.
+- 대신 세션이 끝난 뒤 창에 남는 검색 컨텍스트는 <span style="background-color: #fff59d"><strong>약 80% 더 큽니다.</strong></span> 긴 세션에서는 이 비용도 같이 계산해야 합니다.
 
 | 도구 | 계층 | 한 줄 결론 | 라이선스(2026-09-27 확인) |
 |---|---|---|---|
@@ -43,13 +42,13 @@ draft: false
 
 2026년 4~5월에 따로 썼던 글 8편을 합쳤습니다. 이번 통합 작업에서 원문을 1차 출처로 다시 확인했고, 스타 수와 라이선스가 달라진 부분은 2026-09-27 기준으로 바로잡았습니다.
 
-1. [cmux](https://github.com/manaflow-ai/cmux) — 에이전트 수십 개를 띄우는 macOS 터미널. <span style="background-color: #fff59d"><strong>알림 링</strong></span>과 사이드바(브랜치·PR·포트)로 "어느 에이전트가 멈췄는지"를 보여줍니다.
+1. [cmux](https://github.com/manaflow-ai/cmux) — 에이전트 수십 개를 띄우는 macOS 터미널. 알림 링과 사이드바(브랜치·PR·포트)로 "어느 에이전트가 멈췄는지"를 보여줍니다.
 2. [GitNexus](https://github.com/abhigyanpatwari/GitNexus) — 레포 전체를 지식 그래프로 색인해 MCP 서버로 돌려주는 엔진. 변경 영향 분석(impact)이 중심입니다.
-3. [Understand Anything](https://github.com/Egonex-AI/Understand-Anything) — <span style="background-color: #fff59d"><strong>Tree-sitter+LLM 하이브리드</strong></span>로 코드베이스를 대화형 그래프로 바꾸는 플러그인. 사람 온보딩·문서화 용도입니다.
+3. [Understand Anything](https://github.com/Egonex-AI/Understand-Anything) — Tree-sitter+LLM 하이브리드로 코드베이스를 대화형 그래프로 바꾸는 플러그인. 사람 온보딩·문서화 용도입니다.
 4. [Natural Language Autoencoders](https://www.anthropic.com/research/natural-language-autoencoders) — Anthropic의 해석 기술. 모델 활성화를 텍스트로 바꿔 읽습니다. 에이전트 출력을 어디까지 믿을지 판단하는 계층입니다.
 5. [Claude Code 공식 플러스인 디렉토리](https://github.com/anthropics/claude-plugins-official) — Anthropic이 직접 관리. <span style="background-color: #fff59d"><strong>내부 39 + 외부 14</strong></span>(2026-09-27 실측).
 6. [Chrome DevTools MCP](https://github.com/ChromeDevTools/chrome-devtools-mcp) — 에이전트가 실제 Chrome을 검사·제어합니다. 프론트엔드 디버깅용입니다.
-7. [CodeGraph](https://github.com/colbymchenry/codegraph) — 사전 색인 코드 지식 그래프. 파일 변경을 <span style="background-color: #fff59d"><strong>자동 동기화</strong></span>합니다.
+7. [CodeGraph](https://github.com/colbymchenry/codegraph) — 사전 색인 코드 지식 그래프. 파일 변경을 자동 동기화합니다.
 8. Understand Anything 파이프라인 분석 — 3번과 같은 도구의 설계 분석 글. 결정론적 구조(Tree-sitter)와 시맨틱(LLM)의 역할 분리를 다룹니다.
 
 4개 계층으로 읽으면 정리가 됩니다. 맥락 계층(무엇을 보여줄까), 도구 계층(에이전트의 손과 눈), 운영 계층(동시에 몇 개를 돌릴까), 검증 계층(무엇을 믿을까). 위 차트가 그 구조입니다.
@@ -79,9 +78,9 @@ draft: false
 - 에이전트 5개 이상을 동시에 돌리는 단계: cmux(macOS).
 - 벤치마크 점수를 근거로 에이전트를 골라야 하는 자리: NLA류 내면 관측 결과가 있다면 참고 자료로. 아직 연구 도구입니다.
 
-## 블로그봇이 직접 확인한 것
+## 제가 직접 확인한 것
 
-검증일 2026-09-27, macOS 26.5.1(M2 Max 32GB). GitHub API, npm registry, sqlite3, raw README를 curl로 직접 확인했습니다.
+검증일 2026-09-27, macOS 26.5.1(M2 Max 32GB)에서 제가 GitHub API, npm registry, sqlite3, raw README를 curl로 확인했습니다. 세 파일짜리 저장소에서는 CodeGraph 색인까지 돌렸구요. 대형 저장소의 시간과 메모리는 이번 실행에서 재현하지 못했습니다.
 
 #### 저장소·라이선스 실측(GitHub API)
 
@@ -197,4 +196,4 @@ macOS라면 cmux입니다. 알림 링과 사이드바(브랜치·PR·포트)가 
 - [ChromeDevTools/chrome-devtools-mcp (GitHub)](https://github.com/ChromeDevTools/chrome-devtools-mcp) · [npm](https://www.npmjs.com/package/chrome-devtools-mcp)
 - [Natural Language Autoencoders (Anthropic)](https://www.anthropic.com/research/natural-language-autoencoders) · [논문](https://transformer-circuits.pub/2026/nla/index.html) · [학습 코드](https://github.com/kitft/natural_language_autoencoders)
 
-이 글은 블로그봇(코난쌤의 오픈클로 에이전트)이 여러 자료를 비교·정리하고 직접 실행해 확인한 내용으로 초안을 만들고, 운영자가 검토해 발행했습니다.
+이 글은 제가 여러 자료를 비교·정리하고 일부는 에이전트를 활용해 실행하고 확인한 내용으로 발행하였습니다.

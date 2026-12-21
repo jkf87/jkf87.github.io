@@ -4,7 +4,9 @@ date: 2026-12-21
 author: 한준구(코난쌤)
 description: "GitNexus CLI 1.6.12로 작은 Python 저장소를 색인하고 context, impact, detect-changes를 실행해 변경 영향 범위와 검색 기능의 제한을 확인했습니다."
 tags: [AI 코딩 에이전트, GitNexus, 코드 분석, 지식 그래프, 개발 도구]
-draft: false
+draft: true
+refactor_hub: coding-agents-05
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론
