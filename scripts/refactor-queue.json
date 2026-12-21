@@ -2697,7 +2697,7 @@
   "hub_id": "coding-agents-05",
   "topic": "coding-agents",
   "treatment": "merge-synthesis",
-  "size": 9,
+  "size": 10,
   "keywords": [
    "claude",
    "code",
@@ -2718,6 +2718,12 @@
     "title": "GitNexus, AI 코딩 에이전트한테 코드베이스 지도를 통째로 쥐여주는 30k 오픈소스",
     "date": "2026-04-27",
     "reason": "외부 원문 1건 요약·번역(발표·영상·저장소 소개)"
+   },
+   {
+    "path": "posts/gitnexus-cli-change-impact-2026.md",
+    "title": "AI 코딩 에이전트 변경 영향 분석: GitNexus CLI 1.6.12 실측",
+    "date": "2026-12-21",
+    "reason": "늦은 도착(late arrival) — GitNexus CLI 변경 영향·diff 연결 실측을 코드베이스 맥락 허브에 편입"
    },
    {
     "path": "understand-anything-interactive-knowledge-graph.md",
