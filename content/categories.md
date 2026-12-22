@@ -203,6 +203,7 @@ Claude Code 주간 신기능 정리 4편과 구독·인증 안전 글 3편을 1�
 사람이 쓰는 브라우저·캡처·영상·문서 작업에 AI를 붙이는 도구와 기법을 옛 글 11편에서 통합 정리한 허브입니다.
 
 - [[posts/ai-agent-browser-screen-tools-guide-2026|AI 에이전트와 브라우저·화면 작업을 나눠 쓰는 법: ego lite, macshot, VOID, PolicyGuide 통합 정리]]
+- [[posts/agent-browser-cli-security-hands-on-2026|AI 에이전트 브라우저 자동화: agent-browser 0.45.1 실행·보안 설정 실측]]
 - [[posts/ai-agent-practical-guide-2026|AI 에이전트 실무 통합 가이드: 폰 서버 구축부터 GUI 에이전트 클릭 정확도·이미지 편집 규칙까지]]
 
 ## AI 에이전트 실전 배포·동향 정리
