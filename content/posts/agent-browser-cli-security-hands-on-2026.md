@@ -4,7 +4,9 @@ date: 2026-12-23
 author: 한준구(코난쌤)
 description: "agent-browser 0.45.1로 로컬 업무 폼을 조작하고 스냅샷, 배치 실행, 접근성 검사, 도메인 허용 목록과 액션 정책을 직접 검증했습니다."
 tags: [AI 에이전트, 브라우저 자동화, agent-browser, CLI, 보안]
-draft: false
+draft: true
+refactor_hub: web-gui-agents-02
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론

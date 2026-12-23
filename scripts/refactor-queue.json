@@ -6393,7 +6393,7 @@
   "hub_id": "web-gui-agents-02",
   "topic": "web-gui-agents",
   "treatment": "merge-synthesis",
-  "size": 11,
+  "size": 12,
   "keywords": [
    "다시",
    "기본",
@@ -6468,6 +6468,12 @@
     "title": "모델이 지키지 못하는 정책은 모델 밖으로 꺼내면 됨 — PolicyGuide 워크플로 검증기",
     "date": "2026-08-26",
     "reason": "논문 단일 요약(복제 판정 대상)"
+   },
+   {
+    "path": "posts/agent-browser-cli-security-hands-on-2026.md",
+    "title": "AI 에이전트 브라우저 자동화: agent-browser 0.45.1 실행·보안 설정 실측",
+    "date": "2026-12-23",
+    "reason": "늦은 도착(late arrival) — agent-browser CLI 폼 자동화·배치 실행·보안 정책 실측을 브라우저·화면 도구 허브에 편입"
    }
   ],
   "status": "published",
