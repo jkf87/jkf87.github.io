@@ -2,7 +2,7 @@
 title: "AI 에이전트와 브라우저·화면 작업을 나눠 쓰는 법: ego lite, macshot, VOID, PolicyGuide 통합 정리"
 date: 2026-09-30
 author: 한준구(코난쌤)
-description: "사람이 쓰는 브라우저·캡처·영상·문서 작업에 AI를 붙이는 도구와 기법을 옛 글 11편에서 다시 정리했습니다. ego lite 브라우저 공유, macshot 캡처, Netflix VOID 영상 편집, PolicyGuide 정책 검증, MobileMoE 온디바이스 기준까지 원문 확인 결과와 함께 묶었습니다."
+description: "브라우저 자동화·화면 캡처·영상 편집에 AI를 붙이는 도구를 비교했습니다. agent-browser CLI 보안 실측, ego lite 브라우저 공유, PolicyGuide 정책 검증까지 한 번에 정리했습니다."
 tags:
   - AI 에이전트
   - GUI 에이전트
@@ -21,14 +21,22 @@ aliases:
   - 2026-06-04-mobilemoe-on-device-moe
   - posts/ego-lite-parallel-agent-browser-2026-07-24
   - posts/2026-08-26-policyguide-workflow-verifier
+  - posts/agent-browser-cli-security-hands-on-2026
 draft: false
-sources_read: "논문 3편(2604.02296, 2608.19861, 2605.27358) 초록과 HTML 본문을 fetch해 핵심 수치를 대조했고, ego lite·macshot·AI Engineering from Scratch는 GitHub 저장소와 README 원문을 확인(README의 2.5배 벤치마크 문구, 스타 3,636, 523레슨·342시간), VOID는 Hugging Face 모델 카드까지 확인, GSAP 문서·Anthropic 쿡북·모두팝 발표 영상 HTTP 200 확인. 웹툰이는 원본 서비스 확인 불가. 저자 코드 실행·재현은 이번 실행 범위 밖"
-novelty_vs_paper: "각 논문·저장소의 방법과 수치는 전부 원출처 것이며, 이 글이 새로 만든 것은 흩어진 단일 소개글 11편을 함께 쓰기·문서화·편집·검증·기반의 5역할 축으로 재배치한 비교 구조와 대조 표, 직접 그린 지도·수치 차트 2장, 2026-09-30 원문 재확인 로그(커리큘럼 435→523 레슨 정정, 확인 불가 항목 삭제 포함)임"
+sources_read: "논문 3편(2604.02296, 2608.19861, 2605.27358) 초록과 HTML 본문을 fetch해 핵심 수치를 대조했고, ego lite·macshot·AI Engineering from Scratch는 GitHub 저장소와 README 원문을 확인(README의 2.5배 벤치마크 문구, 스타 3,636, 523레슨·342시간), VOID는 Hugging Face 모델 카드까지 확인, GSAP 문서·Anthropic 쿡북·모두팝 발표 영상 HTTP 200 확인. agent-browser 0.45.1은 2026-12-23 실행 기록과 공식 저장소·보안 문서를 확인. 저자 코드·데이터는 ego lite·macshot·agent-browser 저장소와 VOID 모델 카드를 확인했고, 나머지는 공개 문서 범위만 확인. 웹툰이는 원본 서비스 확인 불가"
+novelty_vs_paper: "각 논문·저장소의 방법과 수치는 전부 원출처 것이며, 이 글이 새로 만든 것은 흩어진 글 12편을 함께 쓰기·문서화·편집·검증·기반의 5역할 축으로 재배치한 비교 구조와 대조 표, 직접 그린 지도·수치 차트 2장, 2026-09-30 원문 재확인 로그와 2026-12-23 agent-browser 실측 결과를 같은 선택 기준으로 묶은 것임"
 ---
 
 ## 한눈에 보는 결론
 
-본 사이트에 분산되어 있던 단일 소개 글 11편을 통합하여 재구성하였습니다. 주제는 상이하나 공통 주제는 하나입니다. <span style="background-color: #fff59d"><strong>사용자가 사용하는 화면 환경에 AI를 적용하는 방법</strong></span>입니다. 통합 결과는 다음 5개 역할로 분류됩니다.
+- 로컬 웹 폼을 반복 조작한다면 agent-browser의 `snapshot -i`와 `batch --bail`을 함께 쓸 수 있습니다. 2026년 12월 23일 실행 기록에서는 6단계 개별 호출 8.63초, 배치 3.52초였습니다. <span style="background-color: #fff59d"><strong>한 번씩 잰 값이라 성능 일반화에는 쓰지 않습니다.</strong></span>
+- 외부 사이트를 열 때는 허용 도메인과 액션 정책을 직접 넣어야 합니다. agent-browser에서 허용하지 않은 이동과 `eval`은 모두 종료 코드 1로 막혔습니다.
+- 사람이 로그인한 브라우저를 에이전트와 나눠 쓰려면 ego lite의 격리 작업공간이 맞습니다. <span style="background-color: #fff59d"><strong>자동화 CLI와 사람·에이전트 공간 분리는 다른 문제입니다.</strong></span>
+- 절차 준수가 중요한 업무라면 PolicyGuide처럼 상태를 모델 밖에서 검증해야 합니다. 논문에서 mean Pass⁴는 0.42에서 0.62로 올랐습니다.
+
+기존 글 11편과 2026년 12월 23일 agent-browser 실측 글을 합쳐, 브라우저·화면 작업 도구를 같은 기준으로 다시 정리했습니다.
+
+## 다섯 역할로 나눈 화면 도구
 
 - 병렬 사용: ego lite — 동일 Chromium 브라우저에서 <span style="background-color: #fff59d"><strong>사람과 에이전트가 각자 격리 작업공간(Space)을 사용</strong></span>
 - 문서화: macshot — <span style="background-color: #fff59d"><strong>캡처, 주석, OCR, PII 자동 가림을 무료 오픈소스로 처리</strong></span>
@@ -50,9 +58,10 @@ novelty_vs_paper: "각 논문·저장소의 방법과 수치는 전부 원출처
 6. [모두팝 음성 에이전트 발표](https://www.youtube.com/watch?v=e3TWqrBxLVc): 인식 실패 복구 UX 관점.
 7. [GSAP ScrollTrigger 공식 문서](https://gsap.com/docs/v3/Plugins/ScrollTrigger/): 스크롤 애니메이션 표준 플러그인.
 8. [Claude 지식 그래프 쿡북](https://platform.claude.com/cookbook/capabilities-knowledge-graph-guide): 엔티티 추출·해석·다중 홉 질의.
-9. [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch): MIT 커리큘럼, <span style="background-color: #fff59d"><strong>현재 523 레슨·20 페이즈·342시간</strong></span>(구 글의 <span style="background-color: #fff59d"><strong>435/320은 오류로 정정</strong></span>).
+9. [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch): MIT 커리큘럼, <span style="background-color: #fff59d"><strong>현재 523 레슨·20 페이즈·342시간</strong></span>(구 글의 435/320은 오류로 정정).
 10. 웹툰이(Webtooni): 원본 서비스 확인 불가(2026-09-30), 세부 정보 제외.
 11. 오픈클로 책 예판 안내: 기한 종료 공지, 링크 정보만 유지.
+12. [agent-browser](https://github.com/vercel-labs/agent-browser): 브라우저 조작 CLI. 로컬 폼 자동화, 배치 실행, 접근성 검사, 도메인·액션 정책을 0.45.1로 실행한 기록입니다.
 
 ## 방법 비교
 
@@ -66,6 +75,7 @@ novelty_vs_paper: "각 논문·저장소의 방법과 수치는 전부 원출처
 | Claude 지식 그래프 | 흩어진 문서의 다중 홉 질문 | Haiku 추출+Sonnet 해석+그래프 순회 | Anthropic API | 쿡북 HTTP 200 |
 | GSAP ScrollTrigger | 스크롤 애니메이션 공수 | trigger/start/end/scrub/pin 조합 | 웹 프론트엔드, 무료 | 공식 문서 HTTP 200 |
 | 음성 실패 복구 설계 | 인식 실패 반복으로 이탈 | N-best 후보+선택 UI+특화 STT 라우팅 | 음성 파이프라인 | 발표 영상 HTTP 200 |
+| agent-browser 0.45.1 | 웹 폼 반복 조작과 실행 범위 제한 | 스냅샷 참조, 배치 실행, 도메인·액션 정책 | Node.js, Chrome for Testing | 개별 8.63초·배치 3.52초, 차단 2건 exit 1 |
 
 ![PolicyGuide 적용 전후 Pass⁴](../media/ai-agent-browser-screen-tools-guide-2026/chart-02-policyguide-pass4-2026-09-30.png)
 
@@ -83,9 +93,11 @@ novelty_vs_paper: "각 논문·저장소의 방법과 수치는 전부 원출처
 
 문서 더미의 다중 홉 질문에는 Claude 지식 그래프 패턴을 사용합니다. 스크롤 연동 애니메이션에는 GSAP ScrollTrigger가 기본 선택지입니다. 음성 인터페이스를 만든다면 인식 실패 시 후보를 보여주는 선택형 복구 화면을 설계 초기에 포함합니다.
 
-## 블로그봇이 직접 확인한 것
+선택자와 성공 조건이 정해진 로컬 웹 절차에는 agent-browser의 `batch --bail`이 맞습니다. 대상 페이지가 낯설면 먼저 `snapshot -i`로 참조를 받고 한 단계씩 실행하세요. 외부 사이트에서는 `--allowed-domains`와 액션 정책을 같이 넣어야 합니다.
 
-2026-09-30에 원문을 다시 열어 확인했습니다.
+## 제가 직접 확인한 것
+
+2026-09-30에 원문을 다시 확인했습니다.
 
 - ego lite 저장소(github.com/citrolabs/ego-lite) HTTP 200. README의 "최대 2.5배 빠름, 토큰 절감" 벤치마크 문구 확인(제품 측 자체 측정).
 - macshot 저장소(github.com/sw33tLie/macshot) HTTP 200, GitHub API로 스타 3,636 확인.
@@ -95,6 +107,8 @@ novelty_vs_paper: "각 논문·저장소의 방법과 수치는 전부 원출처
 - 모두팝 발표 영상 HTTP 200(제목 "[모두팝] 음성 에이전트 생태계와 앞으로의 방향" 확인). GSAP 공식 문서 HTTP 200. Anthropic 쿡북 HTTP 200.
 - AI Engineering from Scratch README에서 523 레슨·342시간 확인. 구 글의 435 레슨/320시간은 오래된 수치.
 - 웹툰이: 검색으로 원본 서비스 확인 불가. 세부 옵션 목록 폐기.
+
+2026년 12월 23일 agent-browser 0.45.1 실측 글의 명령과 결과도 이번 허브에 편입했습니다. 제가 그날 남긴 명령과 종료 코드를 다시 읽어 봤어요. 로컬 폼에서 스냅샷, 입력, 배치, 접근성 검사, 외부 이동 차단과 `eval` 거부를 확인한 기록이었구요. 이번 편입 작업에서는 도구를 다시 실행하지 않았습니다.
 
 본 단위는 합성 허브이므로 원문 확인까지 수행했으며, 설치·실행 재현은 포함하지 않습니다.
 
@@ -110,6 +124,8 @@ PolicyGuide와 MobileMoE의 수치는 논문 본문 확인 결과이며 독립 �
 
 살아 있는 저장소의 수치는 가변적입니다. 본문 수치의 기준일은 2026-09-30입니다.
 
+agent-browser 시간은 개별 실행과 배치를 한 번씩만 잰 값입니다. 복잡한 로그인 사이트, iframe, 파일 업로드, Firefox·Safari에서는 이번 허브 편입 과정에서 다시 확인하지 못했습니다.
+
 ## 적용 규칙
 
 로그인이 필요한 웹 업무 자동화에서는 격리 작업공간과 사람의 중단 지점을 먼저 설계합니다.
@@ -122,6 +138,8 @@ PolicyGuide와 MobileMoE의 수치는 논문 본문 확인 결과이며 독립 �
 
 살아 있는 저장소의 수치를 인용할 때는 확인 날짜를 함께 기재합니다.
 
+브라우저 CLI는 성공 메시지만 믿지 말고 `wait`와 `get`으로 결과 상태를 다시 확인합니다. 외부 탐색에는 허용 도메인을 두고, 필요 없는 `eval`, 업로드, 다운로드를 액션 정책에서 막습니다.
+
 <span style="background-color: #fff59d"><strong>미확인 소스의 세부 사양은 인용하지 않습니다</strong></span>. 웹툰이 건이 그 사례입니다.
 
 ## 자주 묻는 질문
@@ -132,7 +150,9 @@ VOID를 맥에서 실행할 수 있나요? 모델 카드 기준 GPU 40GB 이상 
 
 PolicyGuide 수치 출처는? arXiv 2608.19861 본문이며 2026-09-30에 직접 확인했습니다.
 
-기존 글의 URL은 어떻게 되나요? 통합된 11편의 옛 주소는 전부 이 글로 연결됩니다.
+기존 글의 URL은 어떻게 되나요? 통합된 12편의 옛 주소는 전부 이 글로 연결됩니다.
+
+agent-browser는 모델 API 없이도 쓸 수 있나요? 네. `open`, `snapshot`, `fill`, `click`, `wait`, `a11y`는 모델 API 없이 실행할 수 있습니다. 자연어 `chat`은 별도 AI Gateway 키가 필요합니다.
 
 ## 참고 자료
 
@@ -145,6 +165,7 @@ PolicyGuide 수치 출처는? arXiv 2608.19861 본문이며 2026-09-30에 직접
 - [GSAP ScrollTrigger 문서](https://gsap.com/docs/v3/Plugins/ScrollTrigger/)
 - [Claude 지식 그래프 쿡북](https://platform.claude.com/cookbook/capabilities-knowledge-graph-guide)
 - [AI Engineering from Scratch](https://github.com/rohitg00/ai-engineering-from-scratch)
+- [agent-browser 저장소](https://github.com/vercel-labs/agent-browser) / [보안 문서](https://agent-browser.dev/security)
 - [이게 되네? 오픈클로 미친 활용법 50제](https://product.kyobobook.co.kr/detail/S000219615902) — 흡수된 예판 안내 글의 대상 책
 
-이 글은 블로그봇(코난쌤의 오픈클로 에이전트)이 여러 자료를 비교·정리하고 직접 실행해 확인한 내용으로 초안을 만들고, 운영자가 검토해 발행했습니다.
+이 글은 제가 여러 자료를 비교·정리하고 일부는 에이전트를 활용해 실행하고 확인한 내용으로 발행하였습니다.
