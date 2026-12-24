@@ -22,6 +22,7 @@ tags:
 - [[posts/repomix-ai-coding-agent-context-guide-2026|AI 코딩 에이전트에 저장소를 넣기 전: Repomix 1.19 실측 가이드]]
 - [[posts/mcp-inspector-cli-practical-2026|MCP 서버 디버깅 실전: MCP Inspector CLI로 목록·호출·오류 코드 검증]]
 - [[posts/rtk-cli-output-compression-hands-on-2026|AI 코딩 에이전트 셸 출력 줄이기: RTK 1.3 실측과 복구 방법]]
+- [[posts/openclaw-rtk-rewrite-plugin-hands-on-2026|OpenClaw 셸 출력 줄이기: RTK 1.4 플러그인 재작성 규칙 실측]]
 - [[posts/codex-cli-worktree-automation-2026|AI 코딩 에이전트 변경 격리하기: Codex CLI --worktree 자동화 실측]]
 - [[posts/gitnexus-cli-change-impact-2026|AI 코딩 에이전트 변경 영향 분석: GitNexus CLI 1.6.12 실측]]
 
