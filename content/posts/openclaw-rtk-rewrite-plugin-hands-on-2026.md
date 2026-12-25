@@ -4,7 +4,9 @@ date: 2026-12-25
 author: 한준구(코난쌤)
 description: "OpenClaw용 RTK 1.4.0 플러그인을 격리 프로필에 올리고, 어떤 exec 명령을 재작성하며 JSON과 git 출력이 얼마나 줄었는지 직접 확인했습니다."
 tags: [OpenClaw, RTK, AI 에이전트, 컨텍스트 관리, CLI]
-draft: false
+draft: true
+refactor_hub: dev-tools-01
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론
