@@ -25,6 +25,7 @@ tags:
 - [[posts/openclaw-rtk-rewrite-plugin-hands-on-2026|OpenClaw 셸 출력 줄이기: RTK 1.4 플러그인 재작성 규칙 실측]]
 - [[posts/codex-cli-worktree-automation-2026|AI 코딩 에이전트 변경 격리하기: Codex CLI --worktree 자동화 실측]]
 - [[posts/gitnexus-cli-change-impact-2026|AI 코딩 에이전트 변경 영향 분석: GitNexus CLI 1.6.12 실측]]
+- [[posts/ast-grep-structural-search-hands-on-2026|AI 코딩 에이전트 코드 검색: ast-grep 0.51.4 구조 검색·일괄 수정 실측]]
 
 ## 오픈클로(OpenClaw) 설치·설정
 
@@ -160,6 +161,7 @@ Claude Code 주간 신기능 정리 4편과 구독·인증 안전 글 3편을 1�
 - [[posts/open-source-devtools-hands-on-2026|오픈소스로 유료 SaaS를 갈아타도 되나 (지도·음악·실험추적·에이전트 도구 16종 직접 설치해 비교)]]
 
 - [[posts/llm-agent-tool-use-tuning-debug-2026|LLM 에이전트 도구 호출 비용 줄이고 실패 잡는 순서 (측정·훈련·조절·감사·디버깅 10편 통합)]]
+- [[posts/ast-grep-structural-search-hands-on-2026|AI 코딩 에이전트 코드 검색: ast-grep 0.51.4 구조 검색·일괄 수정 실측]]
 
 ## 멀티에이전트 설계·운영 정리
 
