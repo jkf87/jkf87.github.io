@@ -26,6 +26,7 @@ tags:
 - [[posts/codex-cli-worktree-automation-2026|AI 코딩 에이전트 변경 격리하기: Codex CLI --worktree 자동화 실측]]
 - [[posts/gitnexus-cli-change-impact-2026|AI 코딩 에이전트 변경 영향 분석: GitNexus CLI 1.6.12 실측]]
 - [[posts/ast-grep-structural-search-hands-on-2026|AI 코딩 에이전트 코드 검색: ast-grep 0.51.4 구조 검색·일괄 수정 실측]]
+- [[posts/bbang-rush-3d-web-game|빵러쉬 대전: 기차 떠나기 전에 빵 사 오는 3D 웹게임 제작 기록]]
 
 ## 오픈클로(OpenClaw) 설치·설정
 

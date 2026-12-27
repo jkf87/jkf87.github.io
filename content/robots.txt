@@ -18,3 +18,4 @@ Allow: /
 
 Sitemap: https://conanssam.com/sitemap.xml
 Sitemap: https://conanssam.com/start/sitemap.xml
+Sitemap: https://conanssam.com/bbang-rush/sitemap.xml
