@@ -4,6 +4,8 @@ const links = [
   { href: "/", label: "홈" },
   { href: "/posts", label: "전체 글" },
   { href: "/categories", label: "카테고리" },
+  // /start/ 는 별도 저장소 페이지라 화면 전환 라우터를 거치지 않는다
+  { href: "/start/", label: "강의·문의", ignoreRouter: true },
   { href: "/about", label: "소개" },
   { href: "/contact", label: "연락처" },
   { href: "/privacy-policy", label: "개인정보처리방침" },
@@ -13,7 +15,9 @@ const TopNav: QuartzComponent = ({ displayClass }) => {
   return (
     <nav class={`top-nav ${displayClass ?? ""}`} aria-label="주요 메뉴">
       {links.map((link) => (
-        <a href={link.href}>{link.label}</a>
+        <a href={link.href} {...(link.ignoreRouter ? { "data-router-ignore": true } : {})}>
+          {link.label}
+        </a>
       ))}
     </nav>
   )

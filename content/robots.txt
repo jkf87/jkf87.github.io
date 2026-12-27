@@ -17,3 +17,4 @@ User-agent: Yeti
 Allow: /
 
 Sitemap: https://conanssam.com/sitemap.xml
+Sitemap: https://conanssam.com/start/sitemap.xml
