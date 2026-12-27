@@ -4,7 +4,9 @@ date: 2026-12-27
 author: 한준구(코난쌤)
 description: "ast-grep 0.51.4를 3,001개 JavaScript 파일에 직접 돌려 문자열 검색과 구조 검색의 일치 건수, 5회 실행 시간, var→let 일괄 수정 결과를 확인했습니다."
 tags: [AI 코딩 에이전트, ast-grep, 코드 검색, 리팩터링, CLI]
-draft: false
+draft: true
+refactor_hub: dev-tools-01
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론

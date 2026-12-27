@@ -4,8 +4,10 @@ date: 2026-12-27
 author: 한준구(코난쌤)
 description: "대전역에서 출발해 성심당 네 지점을 돌고 빵집까지 키우는 무료 3D 웹게임 빵러쉬 대전을 만들었습니다. 하는 법, 휴대폰으로 해 보고 고친 것, 자동 플레이로 잰 엔딩 시간을 적었습니다."
 tags: [빵러쉬 대전, 웹게임, three.js, Claude Code, 대전]
-draft: false
+draft: true
 socialImage: https://conanssam.com/bbang-rush/og.jpg
+refactor_hub: dev-tools-01
+refactor_status: queued
 ---
 
 대전역에서 빵 사서 기차 타 보신 분들은 아실 겁니다. 줄은 긴데 기차 시간은 계속 다가옵니다. 그 상황을 3D 게임으로 만들어 봤습니다ㅎㅎ

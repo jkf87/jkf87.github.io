@@ -2901,7 +2901,7 @@
   "hub_id": "dev-tools-01",
   "topic": "dev-tools",
   "treatment": "merge-handson",
-  "size": 19,
+  "size": 21,
   "keywords": [
    "오픈소스",
    "api",
@@ -3024,6 +3024,18 @@
     "title": "OpenClaw 셸 출력 줄이기: RTK 1.4 플러그인 재작성 규칙 실측",
     "date": "2026-12-25",
     "reason": "늦은 도착(late arrival) — RTK 1.4 OpenClaw 플러그인 설치·명령 재작성·출력 압축 실측을 개발 도구 허브에 편입"
+   },
+   {
+    "path": "posts/ast-grep-structural-search-hands-on-2026.md",
+    "title": "AI 코딩 에이전트 코드 검색: ast-grep 0.51.4 구조 검색·일괄 수정 실측",
+    "date": "2026-12-27",
+    "reason": "늦은 도착(late arrival) — ast-grep 구조 검색·일괄 수정 실측을 개발 도구 허브에 편입"
+   },
+   {
+    "path": "posts/bbang-rush-3d-web-game.md",
+    "title": "빵러쉬 대전: 기차 떠나기 전에 빵 사 오는 3D 웹게임을 만들었습니다",
+    "date": "2026-12-27",
+    "reason": "늦은 도착(late arrival) — three.js·OpenStreetMap·Cloudflare D1·Claude Code로 만든 웹게임 실전 기록을 개발 도구 허브에 편입"
    }
   ],
   "status": "published",
