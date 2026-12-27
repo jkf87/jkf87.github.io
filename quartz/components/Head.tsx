@@ -104,6 +104,7 @@ export default (() => {
           name="google-site-verification"
           content="JqDMbJFwNjfQ-7_hxP4LIajSQf1iMnw46F1nXUPclng"
         />
+        <meta name="naver-site-verification" content="527d3499c3dd75853509d7def7285b07f0172020" />
         <meta name="naver-site-verification" content="30b0bd386fc7187199c06a8842d92949da967fcb" />
         <meta name="google-adsense-account" content="ca-pub-4778921872258874" />
         {showAds && (
