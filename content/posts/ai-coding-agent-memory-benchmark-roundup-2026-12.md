@@ -10,7 +10,9 @@ sources_read:
   - "arXiv 2611.38759 SWE-Team-Bench: 본문 전체와 표를 읽음. github.com/kingofspace0wzz/SWE-Team-Bench 주소 확인"
   - "arXiv 2606.29957 SWE-Together: 본문 전체와 표를 읽음. github.com/Togetherbench/SWE-Together 주소 확인"
 novelty_vs_paper: "수치와 각 논문의 결론은 원문에 귀속됩니다. 제가 새로 한 일은 네 벤치마크를 과제 출처, 상호작용, 성공 기준, 유지보수 부담이라는 공통 축으로 비교한 것입니다. 모델 재실행은 하지 않았습니다."
-draft: false
+draft: true
+refactor_hub: coding-agents-04
+refactor_status: queued
 ---
 
 ## 한눈에 보는 결론
