@@ -2595,7 +2595,7 @@
   "hub_id": "coding-agents-04",
   "topic": "coding-agents",
   "treatment": "merge-synthesis",
-  "size": 14,
+  "size": 15,
   "keywords": [
    "코드",
    "코딩",
@@ -2688,6 +2688,12 @@
     "title": "AI 코딩 에이전트 최종 보고를 그대로 믿으면 안 되는 이유: OverclaimBench 논문 정리 (arXiv 2609.20812)",
     "date": "2026-09-20",
     "reason": "논문 단일 요약(복제 판정 대상)"
+   },
+   {
+    "path": "posts/ai-coding-agent-memory-benchmark-roundup-2026-12.md",
+    "title": "AI 코딩 에이전트는 실제 협업과 유지보수를 얼마나 해내나: 최신 벤치마크 4편 비교",
+    "date": "2026-12-29",
+    "reason": "늦은 도착(late arrival) — 코딩 에이전트 평가·유지보수 벤치마크 비교를 코딩 에이전트 허브에 편입"
    }
   ],
   "status": "published",
